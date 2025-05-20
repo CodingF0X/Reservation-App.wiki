@@ -7,7 +7,7 @@ A Domain-Driven Design Approach to developing reservations system
 ## Summary 
 **Draftr **is a straightforward, distributed system for managing residence reservations. While similar in concept to platforms like Airbnb, Draftr simplifies the underlying complexity. This project primarily serves to demonstrate a synchronous microservice architectural style incorporating key patterns such as service discovery, circuit breakers, and event-driven design.
 
-The system is composed of four distinct services:
+The system is composed of four distinct services live in a monorepo:
 
 Auth: Handles all aspects of user authentication and authorization.
 Reservations: Stores and manages all reservation-related details.
