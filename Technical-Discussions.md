@@ -26,4 +26,4 @@ The API Gateway in this project serves 3 main purposes :
 now for the re-routing part, i do a bit of simple but effective logic. And that is by extracting the path, deconstruct it, and then map the result to its respective microservice. You can see the implementation here: 
 [**Mapping to Respective Service**](https://github.com/CodingF0X/Reservation-App/blob/master/api-gateway/apps/api-gateway/src/gateway/forwardReq.abstract.ts)
 
-It’s worth noting that each service’s address comes from the Eureka Server. Since all services register there, looking up their location in Eureka adds an extra layer of resilience.
+It’s worth noting that each service’s address comes from the Eureka Server. Since all services register there, looking up their location in Eureka adds an extra layer of resilience. The lookup happens using the appId of each service, which should be known to the developer by default.
