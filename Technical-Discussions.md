@@ -13,3 +13,17 @@ Reservations Microservice => Property-Catalog Microservice => Payments Microserv
 
 one solution to this is to utilize a **message broker** (i.e, Kafka or RabbitMQ). This approach will transform the design to a **Asynchronous Architectural Pattern** which decouples the services and increases resilience in the system. <br/> 
 Another improvement i would consider is, I pass the responsibility to the API-Gateway to emit events and send TCP messages to the target microservice. This will also make each service unwary of one another, which will increase the level of decoupling between each service.
+
+# API GATEWAY
+## Routing
+The API Gateway in this project serves 3 main purposes : 
+1. Re-routing the incoming request to their respective microservices via HTTP protocol.
+2. Handling authentication and authorization.
+3. Implementing circuit breakers.
+
+<br/> 
+
+now for the re-routing part, i do a bit of simple but effective logic. And that is by extracting the path, deconstruct it, and then map the result to its respective microservice. You can see the implementation here: 
+[**Mapping to Respective Service**](https://github.com/CodingF0X/Reservation-App/blob/master/api-gateway/apps/api-gateway/src/gateway/forwardReq.abstract.ts)
+
+It’s worth noting that each service’s address comes from the Eureka Server. Since all services register there, looking up their location in Eureka adds an extra layer of resilience.
