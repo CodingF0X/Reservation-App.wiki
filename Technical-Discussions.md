@@ -27,3 +27,7 @@ now for the re-routing part, i do a bit of simple but effective logic. And that 
 [**Mapping to Respective Service**](https://github.com/CodingF0X/Reservation-App/blob/master/api-gateway/apps/api-gateway/src/gateway/forwardReq.abstract.ts)
 
 It’s worth noting that each service’s address comes from the Eureka Server. Since all services register there, looking up their location in Eureka adds an extra layer of resilience. The lookup happens using the appId of each service, which should be known to the developer by default.
+
+# Frontend
+
+I completed about half of the frontend implementation, but due to time constraints, I decided to pause development.
